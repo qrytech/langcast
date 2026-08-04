@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langcast-pipeline"
+version = "0.1.0"
+description = "RSS -> transcription -> translation + morphology pipeline prototype for langcast"
+requires-python = ">=3.10"
+dependencies = [
+    "feedparser>=6.0",
+    "requests>=2.31",
+    "openai>=1.30",
+    "deepl>=1.17",
+    "stanza>=1.8",
+    # stanza pulls in torch unpinned; newer wheels have failed to load their
+    # own DLLs on Windows in testing, so pin a version known to work there.
+    "torch==2.5.1",
+    "pydub>=0.25",
+    "python-dotenv>=1.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+langcast-pipeline = "langcast_pipeline.cli:main"
+langcast-pipeline-api = "langcast_pipeline.server:serve"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

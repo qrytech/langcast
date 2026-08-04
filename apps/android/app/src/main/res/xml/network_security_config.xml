@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Permits cleartext (plain HTTP) traffic app-wide. Needed because the
+  pipeline backend is plain HTTP on a user-editable LAN IP (see
+  AppSettings.backendBaseUrl) — a static host-scoped config doesn't fit a
+  runtime-editable host. This is broader than a shipped app should allow;
+  acceptable here because this is an explicit local-network dev prototype,
+  not a Play Store build.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
